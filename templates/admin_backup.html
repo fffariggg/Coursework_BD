@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Резервное копирование | Администратор
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Резервное копирование</h1>
+        <p class="lead">Создание резервных копий базы данных</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Создать бэкап</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/admin/create_backup">
+                        <div class="mb-3">
+                            <label class="form-label">Сетевая папка (опционально):</label>
+                            <input type="text" name="network_path" class="form-control"
+                                   placeholder="\\\\server\\backups">
+                            <div class="form-text">Для копирования на другой компьютер</div>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="bi bi-database me-2"></i>Создать резервную копию
+                        </button>
+                    </form>
+
+                    <hr>
+
+                    <a href="/admin/auto_backup" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-play-circle me-2"></i>Запустить автоматический бэкап
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-folder me-2"></i>Доступные бэкапы</h5>
+                </div>
+                <div class="card-body">
+                    {% if backups %}
+                    <div class="list-group">
+                        {% for backup in backups %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-file-zip text-primary me-2"></i>
+                                    <strong>{{ backup.name }}</strong>
+                                    <br>
+                                    <small class="text-muted">
+                                        {{ backup.date }} | {{ backup.size }}
+                                    </small>
+                                </div>
+                                <a href="/admin/backup/download/{{ backup.name }}"
+                                   class="btn btn-sm btn-primary">
+                                    <i class="bi bi-download"></i>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-database fs-1 text-primary mb-3"></i>
+                        <h5>Бэкапов нет</h5>
+                        <p class="text-muted">Создайте первую резервную копию</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-gear me-2"></i>Автоматизация</h5>
+        </div>
+        <div class="card-body">
+            <p>Для автоматического бэкапа создайте BAT файл:</p>
+            <pre class="bg-light p-3 rounded">@echo off
+cd /d C:\путь\к\вашему\сайту
+python -c "
+import sys
+sys.path.append('.')
+from app import backup_tool
+backup_tool.auto_backup('\\\\server\\backups')
+"
+pause</pre>
+
+            <p class="mt-3">И настройте в Windows:</p>
+            <ol>
+                <li>Откройте "Планировщик заданий"</li>
+                <li>Создайте новую задачу</li>
+                <li>Установите запуск ежедневно в 2:00</li>
+                <li>Укажите созданный BAT файл</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}

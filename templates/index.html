@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная страница | Салон красоты
+{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center">
+    <h1 class="display-4 fw-bold mb-4">Добро пожаловать в салон красоты "Элегант"!</h1>
+    <p class="lead mb-4">Мы создаем красоту и уверенность в каждом клиенте!</p>
+    <a href="/book" class="btn btn-light btn-lg px-5">
+        <i class="bi bi-calendar-plus me-2"></i>Записаться онлайн
+    </a>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="bi bi-scissors"></i>
+            </div>
+            <h4>Парикмахерские услуги</h4>
+            <p>Стрижки, укладки, окрашивание волос от профессиональных мастеров</p>
+            <span class="badge bg-primary">от 800 руб.</span>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="bi bi-brush"></i>
+            </div>
+            <h4>Маникюр и педикюр</h4>
+            <p>Классический, аппаратный маникюр, дизайн ногтей</p>
+            <span class="badge bg-primary">от 1200 руб.</span>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="bi bi-droplet"></i>
+            </div>
+            <h4>Косметология</h4>
+            <p>Уход за кожей лица, чистка, массаж, уходовые процедуры</p>
+            <span class="badge bg-primary">от 2000 руб.</span>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body text-center py-5">
+        {% if not session.user_id %}
+            <h3 class="mb-4">Начните работу с сайтом</h3>
+            <p class="mb-4">Зарегистрируйтесь или войдите в систему, чтобы получить доступ ко всем возможностям:</p>
+
+            <div class="row justify-content-center">
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <i class="bi bi-calendar-plus fs-1 text-primary mb-3"></i>
+                            <h5>Онлайн запись</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <i class="bi bi-clock-history fs-1 text-primary mb-3"></i>
+                            <h5>История записей</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <i class="bi bi-bell fs-1 text-primary mb-3"></i>
+                            <h5>Уведомления</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="/register" class="btn btn-primary btn-lg me-3">
+                    <i class="bi bi-person-plus me-2"></i>Зарегистрироваться
+                </a>
+                <a href="/login" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Войти
+                </a>
+            </div>
+        {% else %}
+            <div class="row align-items-center">
+                <div class="col-md-8 text-start">
+                    <h3 class="mb-3">Вы успешно вошли в систему!</h3>
+                    <p class="mb-0">Теперь вы можете записываться на услуги и просматривать свои записи. Воспользуйтесь нашим удобным онлайн-сервисом.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-grid gap-2">
+                        <a href="/book" class="btn btn-success btn-lg">
+                            <i class="bi bi-calendar-plus me-2"></i>Записаться
+                        </a>
+                        <a href="/my_appointments" class="btn btn-primary btn-lg">
+                            <i class="bi bi-calendar-check me-2"></i>Мои записи
+                        </a>
+                        {% if session.is_admin %}
+                            <a href="/admin/appointments" class="btn btn-warning btn-lg">
+                                <i class="bi bi-gear me-2"></i>Управление
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>О нашем салоне</h5>
+            </div>
+            <div class="card-body">
+                <p>Наш салон предлагает широкий спектр услуг от профессиональных мастеров с многолетним опытом. Мы используем только качественные материалы и современное оборудование.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item bg-transparent"><i class="bi bi-check-circle text-success me-2"></i>Высококвалифицированные мастера</li>
+                    <li class="list-group-item bg-transparent"><i class="bi bi-check-circle text-success me-2"></i>Качественные материалы</li>
+                    <li class="list-group-item bg-transparent"><i class="bi bi-check-circle text-success me-2"></i>Удобное онлайн-бронирование</li>
+                    <li class="list-group-item bg-transparent"><i class="bi bi-check-circle text-success me-2"></i>Индивидуальный подход к каждому клиенту</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>График работы</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td>Понедельник - Пятница</td>
+                        <td class="text-end">9:00 - 21:00</td>
+                    </tr>
+                    <tr>
+                        <td>Суббота</td>
+                        <td class="text-end">10:00 - 20:00</td>
+                    </tr>
+                    <tr>
+                        <td>Воскресенье</td>
+                        <td class="text-end">10:00 - 18:00</td>
+                    </tr>
+                </table>
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-telephone me-2"></i>
+                    <strong>Запись по телефону:</strong> +7 (999) 123-45-67
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

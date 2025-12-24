@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Добавить статью | Салон красоты
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Добавление новой статьи</h1>
+        <p class="lead">Поделитесь полезной информацией с клиентами</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Создание статьи
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-type text-primary me-2"></i>Заголовок статьи *
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-card-heading"></i>
+                                </span>
+                                <input type="text" name="title" class="form-control"
+                                       placeholder="Введите заголовок статьи" required>
+                            </div>
+                            <div class="form-text">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Заголовок должен быть кратким и информативным
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-text-paragraph text-primary me-2"></i>Текст статьи *
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light align-items-start pt-3">
+                                    <i class="bi bi-textarea-t"></i>
+                                </span>
+                                <textarea id="text" name="text" class="form-control"
+                                          rows="12" placeholder="Введите текст статьи..."
+                                          required></textarea>
+                            </div>
+                            <div class="form-text">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Поддерживается HTML-разметка
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg py-3">
+                                <i class="bi bi-check-circle me-2"></i>Опубликовать статью
+                            </button>
+                            <div class="d-flex gap-2">
+                                <a href="/" class="btn btn-outline-primary flex-grow-1">
+                                    <i class="bi bi-arrow-left me-2"></i>На главную
+                                </a>
+                                <a href="/posts" class="btn btn-outline-secondary flex-grow-1">
+                                    <i class="bi bi-journal-text me-2"></i>Все статьи
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-lightbulb me-2"></i>Советы по написанию</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary rounded-circle p-2 me-3">
+                                    <i class="bi bi-type text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Четкий заголовок</h6>
+                                    <p class="text-muted mb-0 small">Заголовок должен отражать содержание статьи</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary rounded-circle p-2 me-3">
+                                    <i class="bi bi-list-ul text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Структурированный текст</h6>
+                                    <p class="text-muted mb-0 small">Используйте абзацы и списки для удобства чтения</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary rounded-circle p-2 me-3">
+                                    <i class="bi bi-check2 text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Полезная информация</h6>
+                                    <p class="text-muted mb-0 small">Делитесь советами и рекомендациями</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary rounded-circle p-2 me-3">
+                                    <i class="bi bi-emoji-smile text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Дружелюбный тон</h6>
+                                    <p class="text-muted mb-0 small">Пишите понятным и доступным языком</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #text {
+        resize: vertical;
+        min-height: 300px;
+    }
+
+    .input-group-text {
+        min-width: 50px;
+        justify-content: center;
+    }
+</style>
+{% endblock %}

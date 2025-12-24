@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Запись на услугу | Салон красоты
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Запись на услугу</h1>
+        <p class="lead">Заполните форму ниже, чтобы записаться на удобное для вас время</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="bi bi-calendar-plus me-2"></i>Форма записи</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('book_appointment') }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-telephone text-primary me-2"></i>Телефон *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-phone"></i>
+                                    </span>
+                                    <input type="tel" name="phone" class="form-control"
+                                           placeholder="+7XXXXXXXXXX" required
+                                           pattern="\+7\d{10}"
+                                           title="Формат: +7XXXXXXXXXX">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-person text-primary me-2"></i>ФИО *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-person-circle"></i>
+                                    </span>
+                                    <input type="text" name="full_name" class="form-control"
+                                           placeholder="Иванов Иван Иванович" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-scissors text-primary me-2"></i>Услуга *
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-list-ul"></i>
+                                </span>
+                                <select name="service_id" class="form-select" required>
+                                    <option value="">Выберите услугу</option>
+                                    {% if services %}
+                                        {% for service in services %}
+                                        <option value="{{ service.id }}">
+                                            {{ service.name }} - {{ service.formatted_price }} руб. ({{ service.duration }} мин.)
+                                        </option>
+                                        {% endfor %}
+                                    {% endif %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-person-badge text-primary me-2"></i>Мастер *
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-person-workspace"></i>
+                                </span>
+                                <select name="employee_id" class="form-select" required>
+                                    <option value="">Выберите мастера</option>
+                                    {% if employees %}
+                                        {% for employee in employees %}
+                                        <option value="{{ employee.id }}">
+                                            {{ employee.full_name }}
+                                            {% if employee.position %}- {{ employee.position.name }}{% endif %}
+                                        </option>
+                                        {% endfor %}
+                                    {% endif %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-calendar-date text-primary me-2"></i>Дата записи *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-calendar"></i>
+                                    </span>
+                                    <input type="date" name="appointment_date" class="form-control"
+                                           required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-clock text-primary me-2"></i>Время записи *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-clock-history"></i>
+                                    </span>
+                                    <input type="time" name="appointment_time" class="form-control"
+                                           required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-chat-left-text text-primary me-2"></i>Комментарий
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-pencil"></i>
+                                </span>
+                                <textarea name="notes" class="form-control" rows="4"
+                                          placeholder="Ваши пожелания, особенности или дополнительная информация"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg py-3">
+                                <i class="bi bi-check-circle me-2"></i>Подтвердить запись
+                            </button>
+                            <a href="/" class="btn btn-outline-primary">
+                                <i class="bi bi-arrow-left me-2"></i>Вернуться на главную
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Информация о записи</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-lightbulb me-2"></i>
+                        <strong>Важно:</strong> После заполнения формы ожидайте подтверждения записи от администратора.
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent">
+                            <i class="bi bi-check2-circle text-success me-2"></i>
+                            Подтверждение в течение 2 часов
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="bi bi-clock text-warning me-2"></i>
+                            Пожалуйста, приходите за 10 минут до записи
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="bi bi-telephone text-primary me-2"></i>
+                            Отмена записи за 3 часа
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            {% if services %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-scissors me-2"></i>Наши услуги</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        {% for service in services %}
+                        <div class="list-group-item bg-transparent border-bottom">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ service.name }}</h6>
+                                    <small class="text-muted">{{ service.category }}</small>
+                                </div>
+                                <div class="text-end">
+                                    <strong class="text-primary">{{ service.formatted_price }} руб.</strong>
+                                    <br>
+                                    <small>{{ service.duration }} мин.</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Устанавливаем минимальную дату как сегодня
+        const today = new Date().toISOString().split('T')[0];
+        const dateInput = document.querySelector('input[name="appointment_date"]');
+        if (dateInput) {
+            dateInput.min = today;
+            if (!dateInput.value) {
+                dateInput.value = today;
+            }
+        }
+
+        // Устанавливаем время по умолчанию
+        const timeInput = document.querySelector('input[name="appointment_time"]');
+        if (timeInput && !timeInput.value) {
+            const now = new Date();
+            let hours = now.getHours() + 1;
+            if (hours > 20) hours = 10; // Если поздно вечером, ставим утро
+            timeInput.value = `${hours.toString().padStart(2, '0')}:00`;
+        }
+
+        // Подсветка выбранных полей
+        const formInputs = document.querySelectorAll('.form-control, .form-select');
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('border-primary', 'border-2');
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('border-primary', 'border-2');
+            });
+        });
+    });
+</script>
+{% endblock %}

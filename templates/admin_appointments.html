@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Мои записи | Салон красоты
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Мои записи</h1>
+        <p class="lead">Здесь вы можете просмотреть все ваши текущие и завершенные записи</p>
+    </div>
+
+    {% if appointments and appointments|length > 0 %}
+        <div class="row">
+            {% for appointment in appointments %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 border-{{
+                    'success' if appointment.status == 'confirmed'
+                    else 'warning' if appointment.status == 'pending'
+                    else 'info' if appointment.status == 'completed'
+                    else 'danger' if appointment.status == 'cancelled'
+                    else 'primary'
+                }}">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-{% if appointment.service_rel and appointment.service_rel.category == 'Маникюр' %}brush{% elif appointment.service_rel and appointment.service_rel.category == 'Косметология' %}droplet{% else %}scissors{% endif %} me-2"></i>
+                            {% if appointment.service_rel %}
+                                {{ appointment.service_rel.name }}
+                            {% else %}
+                                Услуга
+                            {% endif %}
+                        </h5>
+                        <span class="badge bg-{{
+                            'success' if appointment.status == 'confirmed'
+                            else 'warning' if appointment.status == 'pending'
+                            else 'info' if appointment.status == 'completed'
+                            else 'danger' if appointment.status == 'cancelled'
+                            else 'secondary'
+                        }}">
+                            {% if appointment.status == 'confirmed' %}Подтверждена
+                            {% elif appointment.status == 'pending' %}Ожидание
+                            {% elif appointment.status == 'completed' %}Завершена
+                            {% elif appointment.status == 'cancelled' %}Отменена
+                            {% else %}{{ appointment.status }}{% endif %}
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-calendar-date text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted">Дата и время</small>
+                                    <div class="fw-bold">
+                                        {% if appointment.start_datetime %}
+                                            {{ appointment.start_datetime.strftime('%d.%m.%Y %H:%M') }}
+                                        {% else %}
+                                            Не указано
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-person-badge text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted">Мастер</small>
+                                    <div class="fw-bold">
+                                        {% if appointment.employee_rel %}
+                                            {{ appointment.employee_rel.full_name }}
+                                        {% else %}
+                                            Не указан
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-cash-stack text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted">Стоимость</small>
+                                    <div class="fw-bold">
+                                        {% if appointment.service_rel %}
+                                            {{ format_price(appointment.service_rel.base_price) }} руб.
+                                        {% else %}
+                                            Не указана
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% if appointment.notes %}
+                            <div class="d-flex align-items-start mb-2">
+                                <i class="bi bi-chat-left-text text-primary me-2 mt-1"></i>
+                                <div>
+                                    <small class="text-muted">Комментарий</small>
+                                    <div>{{ appointment.notes }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        {% if appointment.payment %}
+                        <div class="alert alert-success mb-0">
+                            <h6><i class="bi bi-receipt me-2"></i>Оплата завершена</h6>
+                            <p class="mb-1"><strong>Сумма:</strong> {{ format_price(appointment.payment.amount) }} руб.</p>
+                            <p class="mb-0"><strong>Чек:</strong> {{ appointment.payment.receipt_number }}</p>
+                        </div>
+                        {% elif appointment.status == 'completed' %}
+                        <div class="alert alert-info mb-0">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Ожидается оплата
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <small class="text-muted">
+                            <i class="bi bi-clock-history me-1"></i>
+                            {% if appointment.start_datetime %}
+                                Запись на: {{ appointment.start_datetime.strftime('%d.%m.%Y') }}
+                            {% else %}
+                                Дата не указана
+                            {% endif %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 bg-primary rounded text-white">
+                            <h3 class="mb-0">{{ appointments|length }}</h3>
+                            <small>Всего записей</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 bg-success rounded text-white">
+                            <h3 class="mb-0">{{ appointments|selectattr('status', 'equalto', 'confirmed')|list|length }}</h3>
+                            <small>Подтвержденные</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 bg-warning rounded text-white">
+                            <h3 class="mb-0">{{ appointments|selectattr('status', 'equalto', 'pending')|list|length }}</h3>
+                            <small>Ожидают</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 bg-info rounded text-white">
+                            <h3 class="mb-0">{{ appointments|selectattr('status', 'equalto', 'completed')|list|length }}</h3>
+                            <small>Завершенные</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <div class="card border-0 shadow-lg" style="max-width: 500px; margin: 0 auto;">
+                <div class="card-body py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-calendar-x fs-1 text-primary"></i>
+                    </div>
+                    <h3 class="mb-3">У вас нет записей</h3>
+                    <p class="text-muted mb-4">Запишитесь на услугу, чтобы увидеть их здесь.</p>
+                    <div class="d-grid gap-2 col-md-8 mx-auto">
+                        <a href="{{ url_for('book_appointment') }}" class="btn btn-success btn-lg">
+                            <i class="bi bi-calendar-plus me-2"></i>Записаться
+                        </a>
+                        <a href="/" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left me-2"></i>На главную
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

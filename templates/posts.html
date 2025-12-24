@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Все статьи | Салон красоты
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Все статьи</h1>
+        <p class="lead">Полезные материалы и советы от наших специалистов</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-journal-text me-2"></i>Список статей</h4>
+            <a href="/create" class="btn btn-success">
+                <i class="bi bi-plus-circle me-1"></i>Добавить статью
+            </a>
+        </div>
+        <div class="card-body">
+            {% if posts and posts|length > 0 %}
+            <div class="row">
+                {% for post in posts %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">{{ post.title }}</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <p class="card-text">
+                                    {% if post.text|length > 200 %}
+                                        {{ post.text[:200] }}...
+                                    {% else %}
+                                        {{ post.text }}
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="bi bi-person-circle me-1"></i>
+                                Автор: ID {{ post.user_id }}
+                            </small>
+                            <a href="#" class="btn btn-outline-primary btn-sm"
+                               onclick="showFullText({{ post.id }})">
+                                <i class="bi bi-eye me-1"></i>Читать полностью
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="postModal{{ post.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header bg-primary text-white">
+                                    <h5 class="modal-title">{{ post.title }}</h5>
+                                    <button type="button" class="btn-close btn-close-white"
+                                            data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <p>{{ post.text|safe }}</p>
+                                    </div>
+                                    <hr>
+                                    <div class="text-muted">
+                                        <i class="bi bi-person-circle me-1"></i>
+                                        Автор: ID {{ post.user_id }}
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">
+                                        <i class="bi bi-x-circle me-1"></i>Закрыть
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-4">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Всего статей в базе: <strong>{{ posts|length }}</strong>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="bi bi-journal-x fs-1 text-primary"></i>
+                </div>
+                <h4>Статьи не найдены</h4>
+                <p class="text-muted mb-4">База данных статей пока пуста.</p>
+                <a href="{{ url_for('create') }}" class="btn btn-success btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>Добавить статью
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if posts and posts|length > 0 %}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Статистика статей</h5>
+        </div>
+        <div class="card-body">
+            <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                    <div class="p-3 bg-primary rounded text-white">
+                        <h3 class="mb-0">{{ posts|length }}</h3>
+                        <small>Всего статей</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    {% set avg_length = posts|map(attribute='text')|map('length')|list|sum / posts|length %}
+                    <div class="p-3 bg-success rounded text-white">
+                        <h3 class="mb-0">{{ avg_length|int }}</h3>
+                        <small>Средняя длина (символов)</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    {% set avg_title = posts|map(attribute='title')|map('length')|list|sum / posts|length %}
+                    <div class="p-3 bg-info rounded text-white">
+                        <h3 class="mb-0">{{ avg_title|int }}</h3>
+                        <small>Средняя длина заголовка</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function showFullText(postId) {
+        const modal = new bootstrap.Modal(document.getElementById(`postModal${postId}`));
+        modal.show();
+    }
+</script>
+{% endblock %}

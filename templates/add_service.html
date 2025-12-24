@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Добавить услугу | Администратор
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Добавить новую услугу</h1>
+        <p class="lead">Заполните форму для добавления новой услуги в систему</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-plus-circle me-2"></i>Форма добавления услуги
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-card-heading text-primary me-2"></i>Название услуги *
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-pencil"></i>
+                                </span>
+                                <input type="text" name="name" class="form-control"
+                                       placeholder="Например: Стрижка женская" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-tags text-primary me-2"></i>Категория *
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-filter"></i>
+                                </span>
+                                <input type="text" name="category" class="form-control"
+                                       placeholder="Например: Парикмахерские услуги" required
+                                       list="category-suggestions">
+                                <datalist id="category-suggestions">
+                                    <option value="Парикмахерские услуги">
+                                    <option value="Маникюр">
+                                    <option value="Педикюр">
+                                    <option value="Косметология">
+                                    <option value="Массаж">
+                                    <option value="Солярий">
+                                </datalist>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-cash-stack text-primary me-2"></i>Базовая цена (руб.) *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-currency-ruble"></i>
+                                    </span>
+                                    <input type="number" name="base_price" class="form-control"
+                                           step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-clock text-primary me-2"></i>Длительность (минуты) *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-stopwatch"></i>
+                                    </span>
+                                    <select name="duration" class="form-select" required>
+                                        <option value="">Выберите длительность</option>
+                                        <option value="15">15 минут</option>
+                                        <option value="30">30 минут</option>
+                                        <option value="45">45 минут</option>
+                                        <option value="60">1 час</option>
+                                        <option value="90">1.5 часа</option>
+                                        <option value="120">2 часа</option>
+                                        <option value="180">3 часа</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg py-3">
+                                <i class="bi bi-check-circle me-2"></i>Добавить услугу
+                            </button>
+                            <a href="/admin/services" class="btn btn-outline-primary">
+                                <i class="bi bi-arrow-left me-2"></i>Вернуться к списку услуг
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-lightbulb me-2"></i>Подсказки</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent">
+                            <i class="bi bi-check2-circle text-success me-2"></i>
+                            <strong>Название услуги</strong> должно быть понятным и кратким
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="bi bi-check2-circle text-success me-2"></i>
+                            <strong>Категория</strong> помогает группировать услуги
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="bi bi-check2-circle text-success me-2"></i>
+                            <strong>Цена</strong> указывается в рублях
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="bi bi-check2-circle text-success me-2"></i>
+                            <strong>Длительность</strong> влияет на расписание мастеров
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Автозаполнение категории при вводе
+        const categoryInput = document.querySelector('input[name="category"]');
+        const suggestions = {
+            'стрижка': 'Парикмахерские услуги',
+            'маникюр': 'Маникюр',
+            'педикюр': 'Педикюр',
+            'космет': 'Косметология',
+            'массаж': 'Массаж'
+        };
+
+        categoryInput.addEventListener('input', function() {
+            const value = this.value.toLowerCase();
+            for (const [key, suggestion] of Object.entries(suggestions)) {
+                if (value.includes(key)) {
+                    this.value = suggestion;
+                    break;
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

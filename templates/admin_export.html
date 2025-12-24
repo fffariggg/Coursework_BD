@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Выгрузка данных | Администратор
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Выгрузка данных</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">
+                    <h5>Сотрудники</h5>
+                </div>
+                <div class="card-body">
+                    <p>Полный список сотрудников</p>
+                    <a href="/admin/export/employees/pdf" class="btn btn-danger btn-sm">
+                        <i class="bi bi-file-pdf"></i> PDF
+                    </a>
+                    <a href="/admin/export/employees/docx" class="btn btn-primary btn-sm">
+                        <i class="bi bi-file-word"></i> Word
+                    </a>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">
+                    <h5>Записи за месяц</h5>
+                </div>
+                <div class="card-body">
+                    <p>Все записи за последние 30 дней</p>
+                    <a href="/admin/export/appointments/pdf" class="btn btn-danger btn-sm">
+                        <i class="bi bi-file-pdf"></i> PDF
+                    </a>
+                    <a href="/admin/export/appointments/docx" class="btn btn-primary btn-sm">
+                        <i class="bi bi-file-word"></i> Word
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-info text-white">
+                    <h5>Услуги</h5>
+                </div>
+                <div class="card-body">
+                    <p>Список всех услуг</p>
+                    <a href="/admin/export/services/pdf" class="btn btn-danger btn-sm">
+                        <i class="bi bi-file-pdf"></i> PDF
+                    </a>
+                    <a href="/admin/export/services/docx" class="btn btn-primary btn-sm">
+                        <i class="bi bi-file-word"></i> Word
+                    </a>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header bg-warning text-white">
+                    <h5>Клиенты</h5>
+                </div>
+                <div class="card-body">
+                    <p>База данных клиентов</p>
+                    <a href="/admin/export/clients/pdf" class="btn btn-danger btn-sm">
+                        <i class="bi bi-file-pdf"></i> PDF
+                    </a>
+                    <a href="/admin/export/clients/docx" class="btn btn-primary btn-sm">
+                        <i class="bi bi-file-word"></i> Word
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5>Информация</h5>
+            <p>Файлы сохраняются в папку <code>exports/</code></p>
+            <p><strong>PDF</strong> - текстовый файл, открывается в любом редакторе</p>
+            <p><strong>Word</strong> - HTML файл, открывается в браузере или Word</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

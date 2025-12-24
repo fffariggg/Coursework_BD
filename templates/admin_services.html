@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Управление услугами | Администратор
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Управление услугами</h1>
+        <p class="lead">Администрирование всех услуг салона</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-scissors me-2"></i>Список услуг</h4>
+            <a href="/admin/services/add" class="btn btn-success">
+                <i class="bi bi-plus-circle me-1"></i>Добавить услугу
+            </a>
+        </div>
+        <div class="card-body">
+            {% if services %}
+            <div class="row">
+                {% for service in services %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="bi bi-{% if service.category == 'Маникюр' %}brush{% elif service.category == 'Косметология' %}droplet{% else %}scissors{% endif %} me-2"></i>
+                                {{ service.name }}
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-tag text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Категория</small>
+                                        <div class="fw-bold">{{ service.category }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-cash-stack text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Цена</small>
+                                        <div class="fw-bold text-success">{{ service.formatted_price }} руб.</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-clock text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Длительность</small>
+                                        <div class="fw-bold">{{ service.duration }} мин.</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-calendar-check text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Количество записей</small>
+                                        <div class="fw-bold">{{ service.appointments|length }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <small class="text-muted">
+                                ID: #{{ service.id }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="table-responsive d-none d-md-block">
+                <table class="table table-hover mt-4">
+                    <thead>
+                        <tr class="table-primary">
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Категория</th>
+                            <th>Цена</th>
+                            <th>Длительность</th>
+                            <th>Количество записей</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for service in services %}
+                        <tr>
+                            <td><strong>#{{ service.id }}</strong></td>
+                            <td>
+                                <div class="fw-bold">{{ service.name }}</div>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">{{ service.category }}</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">{{ service.formatted_price }} руб.</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">{{ service.duration }} мин.</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">{{ service.appointments|length }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="bi bi-scissors fs-1 text-primary"></i>
+                </div>
+                <h4>Услуги не найдены</h4>
+                <p class="text-muted mb-4">Добавьте первую услугу в систему</p>
+                <a href="/admin/services/add" class="btn btn-success btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>Добавить услугу
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Всего услуг: {{ services|length }}
+                    </small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="/admin/appointments" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>К записям
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-pie-chart me-2"></i>Статистика по категориям</h5>
+                </div>
+                <div class="card-body">
+                    {% if services %}
+                    <div class="list-group list-group-flush">
+                        {% set categories = {} %}
+                        {% for service in services %}
+                            {% if service.category not in categories %}
+                                {% set _ = categories.update({service.category: 1}) %}
+                            {% else %}
+                                {% set _ = categories.update({service.category: categories[service.category] + 1}) %}
+                            {% endif %}
+                        {% endfor %}
+
+                        {% for category, count in categories.items() %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="bi bi-circle-fill text-primary me-2"></i>
+                                {{ category }}
+                            </div>
+                            <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">Нет данных для отображения</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-currency-exchange me-2"></i>Ценовой диапазон</h5>
+                </div>
+                <div class="card-body">
+                    {% if services %}
+                    {% set prices = services|map(attribute='base_price')|list %}
+                    <div class="text-center py-3">
+                        <div class="display-6 fw-bold text-success">
+                            {{ format_price(prices|min) }} - {{ format_price(prices|max) }} руб.
+                        </div>
+                        <p class="text-muted mb-0">Средняя цена: {{ format_price(prices|sum / prices|length) }} руб.</p>
+                    </div>
+                    <div class="progress mt-3" style="height: 20px;">
+                        <div class="progress-bar bg-success" role="progressbar"
+                             style="width: {{ (prices|min / prices|max * 100)|int }}%">
+                            от {{ format_price(prices|min) }} руб.
+                        </div>
+                        <div class="progress-bar bg-primary" role="progressbar"
+                             style="width: {{ (100 - (prices|min / prices|max * 100))|int }}%">
+                            до {{ format_price(prices|max) }} руб.
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">Нет данных для отображения</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

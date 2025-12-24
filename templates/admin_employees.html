@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Управление сотрудниками | Администратор
+{% endblock %}
+
+{% block content %}
+{% set now = namespace() %}
+{% set now.year = 2024 %}
+{% set now.month = 1 %}
+{% set now.day = 1 %}
+
+<div class="container py-5">
+    <div class="hero-section mb-5">
+        <h1 class="display-5 fw-bold mb-3">Управление сотрудниками</h1>
+        <p class="lead">Администрирование персонала салона</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-people me-2"></i>Список сотрудников</h4>
+            <a href="/admin/employees/add" class="btn btn-success">
+                <i class="bi bi-person-plus me-1"></i>Добавить сотрудника
+            </a>
+        </div>
+        <div class="card-body">
+            {% if employees %}
+            <div class="row">
+                {% for employee in employees %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 border-{{ 'success' if employee.status == 'active' else 'warning' }}">
+                        <div class="card-header d-flex justify-content-between align-items-center
+                                    {% if employee.status == 'active' %}bg-success{% else %}bg-warning{% endif %} text-white">
+                            <h5 class="mb-0">
+                                <i class="bi bi-person-badge me-2"></i>
+                                {{ employee.full_name }}
+                            </h5>
+                            <span class="badge bg-light text-dark">
+                                ID: {{ employee.id }}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-briefcase text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Должность</small>
+                                        <div class="fw-bold">
+                                            {% if employee.position %}
+                                                {{ employee.position.name }}
+                                            {% else %}
+                                                Не указана
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-calendar text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Дата найма</small>
+                                        <div class="fw-bold">{{ employee.hire_date.strftime('%d.%m.%Y') }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-telephone text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Телефон</small>
+                                        <div class="fw-bold">{{ employee.phone or 'Не указан' }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-calendar-check text-primary me-2"></i>
+                                    <div>
+                                        <small class="text-muted">Количество записей</small>
+                                        <div class="fw-bold">{{ employee.appointments|length }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                            <span class="badge bg-{{ 'success' if employee.status == 'active' else 'warning' }}">
+                                {% if employee.status == 'active' %}Активен{% else %}Неактивен{% endif %}
+                            </span>
+                            <small class="text-muted">
+                                {% set years_exp = ((now.year - employee.hire_date.year) * 12 + (now.month - employee.hire_date.month)) // 12 %}
+                                Опыт: {{ years_exp }} {{ 'год' if years_exp == 1 else 'года' if years_exp >= 2 and years_exp <= 4 else 'лет' if years_exp >= 5 else 'лет' }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="table-responsive d-none d-md-block">
+                <table class="table table-hover mt-4">
+                    <thead>
+                        <tr class="table-primary">
+                            <th>ID</th>
+                            <th>ФИО</th>
+                            <th>Должность</th>
+                            <th>Дата найма</th>
+                            <th>Телефон</th>
+                            <th>Статус</th>
+                            <th>Количество записей</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for employee in employees %}
+                        <tr>
+                            <td><strong>#{{ employee.id }}</strong></td>
+                            <td class="fw-bold">{{ employee.full_name }}</td>
+                            <td>
+                                {% if employee.position %}
+                                <span class="badge bg-info">{{ employee.position.name }}</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Не указана</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ employee.hire_date.strftime('%d.%m.%Y') }}</td>
+                            <td>{{ employee.phone or '-' }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if employee.status == 'active' else 'warning' }}">
+                                    {% if employee.status == 'active' %}Активен{% else %}Неактивен{% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">{{ employee.appointments|length }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="bi bi-people fs-1 text-primary"></i>
+                </div>
+                <h4>Сотрудники не найдены</h4>
+                <p class="text-muted mb-4">Добавьте первого сотрудника в систему</p>
+                <a href="/admin/employees/add" class="btn btn-success btn-lg">
+                    <i class="bi bi-person-plus me-2"></i>Добавить сотрудника
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Всего сотрудников: {{ employees|length }}
+                        {% if employees %}
+                        ({{ employees|selectattr('status', 'equalto', 'active')|list|length }} активных)
+                        {% endif %}
+                    </small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="/admin/appointments" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>К записям
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-pie-chart me-2"></i>Статистика по должностям</h5>
+                </div>
+                <div class="card-body">
+                    {% if employees %}
+                    <div class="list-group list-group-flush">
+                        {% set positions = {} %}
+                        {% for employee in employees %}
+                            {% if employee.position %}
+                                {% set position_name = employee.position.name %}
+                                {% if position_name not in positions %}
+                                    {% set _ = positions.update({position_name: 1}) %}
+                                {% else %}
+                                    {% set _ = positions.update({position_name: positions[position_name] + 1}) %}
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+
+                        {% for position, count in positions.items() %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="bi bi-person-badge text-primary me-2"></i>
+                                {{ position }}
+                            </div>
+                            <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                        </div>
+                        {% endfor %}
+
+                        {% if employees|selectattr('position', 'none')|list|length > 0 %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="bi bi-person-x text-warning me-2"></i>
+                                Без должности
+                            </div>
+                            <span class="badge bg-warning rounded-pill">
+                                {{ employees|selectattr('position', 'none')|list|length }}
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">Нет данных для отображения</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Активность сотрудников</h5>
+                </div>
+                <div class="card-body">
+                    {% if employees %}
+                    <div class="text-center py-3">
+                        <div class="display-6 fw-bold text-success">
+                            {{ employees|selectattr('status', 'equalto', 'active')|list|length }}/{{ employees|length }}
+                        </div>
+                        <p class="text-muted mb-0">Активных сотрудников</p>
+                    </div>
+                    <div class="progress mt-3" style="height: 20px;">
+                        <div class="progress-bar bg-success" role="progressbar"
+                             style="width: {{ (employees|selectattr('status', 'equalto', 'active')|list|length / employees|length * 100)|int }}%">
+                            Активные
+                        </div>
+                        {% if employees|selectattr('status', 'equalto', 'active')|list|length < employees|length %}
+                        <div class="progress-bar bg-warning" role="progressbar"
+                             style="width: {{ (100 - (employees|selectattr('status', 'equalto', 'active')|list|length / employees|length * 100))|int }}%">
+                            Неактивные
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">Нет данных для отображения</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

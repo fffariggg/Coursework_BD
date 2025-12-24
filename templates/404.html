@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Страница не найдена | Салон красоты
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-emoji-dizzy fs-1 text-primary"></i>
+                    </div>
+                    <h1 class="display-1 fw-bold text-primary">404</h1>
+                    <h2 class="mb-4">Страница не найдена</h2>
+                    <p class="lead mb-4">Запрашиваемая страница не существует или была перемещена. Возможно, вы ввели неправильный адрес.</p>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <i class="bi bi-house-door fs-4 text-primary mb-3"></i>
+                                    <h5>Вернуться на главную</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <i class="bi bi-calendar-plus fs-4 text-primary mb-3"></i>
+                                    <h5>Записаться на услугу</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 col-md-8 mx-auto">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-house-door me-2"></i> На главную
+                        </a>
+                        <a href="{{ url_for('book_appointment') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-calendar-plus me-2"></i> Записаться
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="bi bi-question-circle me-2"></i>Возможно, вы искали:</h5>
+                    <div class="list-group list-group-flush">
+                        <a href="/" class="list-group-item list-group-item-action">
+                            <i class="bi bi-house-door me-2"></i>Главная страница
+                        </a>
+                        <a href="/book" class="list-group-item list-group-item-action">
+                            <i class="bi bi-calendar-plus me-2"></i>Запись на услугу
+                        </a>
+                        {% if session.user_id %}
+                        <a href="/my_appointments" class="list-group-item list-group-item-action">
+                            <i class="bi bi-calendar-check me-2"></i>Мои записи
+                        </a>
+                        {% endif %}
+                        <a href="/login" class="list-group-item list-group-item-action">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Вход в систему
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
